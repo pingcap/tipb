@@ -17,24 +17,18 @@ check_protoc_version() {
 }
 
 check-protos-compatible() {
-    GOPATH=$(go env GOPATH)
-    if [ -z $GOPATH ]; then
-        printf "Error: the environment variable GOPATH is not set, please set it before running %s\n" $PROGRAM > /dev/stderr
-        exit 1
-    fi
-    export PATH=$GOPATH/bin:$PATH
+    local protolock="$PWD/bin/protolock"
+    local status=0
+    GO111MODULE=on GOWORK=off go build -mod=readonly -o "$protolock" \
+        github.com/nilslice/protolock/cmd/protolock || return 1
 
-    if [ ! -f "$GOPATH/bin/protolock" ]; then
-        GO111MODULE=off go get github.com/nilslice/protolock/cmd/protolock
-        GO111MODULE=off go install github.com/nilslice/protolock/cmd/protolock
-    fi
-
-    if protolock status -lockdir=scripts -protoroot=proto; then
-        protolock commit -lockdir=scripts -protoroot=proto
+    if "$protolock" status -lockdir=scripts -protoroot=proto; then
+        "$protolock" commit -lockdir=scripts -protoroot=proto || return 1
     else
-        echo "Meet break compatibility problem, please check the code."
-        # In order not to block local branch development, when meet break compatibility will force to update `proto.lock`.
-        protolock commit --force -lockdir=scripts -protoroot=proto
+        status=$?
+        echo "protolock status failed. Check the reported errors." >&2
+        # Refresh the lock file for local development but preserve the failed check.
+        "$protolock" commit --force -lockdir=scripts -protoroot=proto || return 1
     fi
     # git report error like "fatal: detected dubious ownership in repository at" when reading the host's git folder
     git config --global --add safe.directory "$(pwd)"
@@ -45,7 +39,7 @@ check-protos-compatible() {
         echo "Please add proto.lock to git."
         return 1
     fi
-    return 0
+    return "$status"
 }
 
 check-protos-options() {
