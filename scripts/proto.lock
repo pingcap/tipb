@@ -4733,6 +4733,10 @@
                 "integer": 26
               },
               {
+                "name": "CastDecimalAsJsonExact",
+                "integer": 27
+              },
+              {
                 "name": "CastStringAsInt",
                 "integer": 30
               },
