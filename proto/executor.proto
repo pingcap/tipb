@@ -527,6 +527,9 @@ message ExecutorExecutionSummary {
 
 	// Only populated for TiFlash join executors, all join kinds included.
 	optional TiFlashJoinStats tiflash_join_stats = 12;
+
+	// Present only for columnar full-text scans. Independent of DetailInfo.
+	optional FTSExecutionSummary fts = 13;
 }
 
 message TiFlashExecutionInfo {
@@ -782,4 +785,46 @@ message TiFlashJoinStats {
 	// Every join executor reports it once its probe finishes, where 0 means
 	// the join matched nothing.
 	optional uint64 joined_rows = 1;
+}
+
+// Per-executor full-text work across all scan tasks. Counts and elapsed
+// nanoseconds are additive except for query_token_count and used_row_lookup.
+// Parallel tasks can accumulate more time than the wall clock duration.
+message FTSExecutionSummary {
+	optional uint64 index_query_time_sum_ns = 1;
+	optional uint64 shard_count = 2;
+	optional uint64 full_fallback_shard_count = 3;
+	optional uint64 tantivy_index_count = 4;
+	optional uint64 merge_mvcc_time_sum_ns = 5;
+	optional uint64 merge_mvcc_output_count = 6;
+	optional uint64 index_hit_count = 7;
+	optional uint64 unindexed_read_count = 8;
+	optional uint64 fallback_eval_count = 9;
+	optional uint64 fallback_eval_time_sum_ns = 10;
+	optional uint64 fallback_match_count = 11;
+	optional uint64 fts_candidate_count = 12;
+	optional uint64 row_lookup_time_sum_ns = 13;
+	optional bool used_row_lookup = 14;
+	optional uint64 shard_query_time_sum_ns = 15;
+	optional uint64 full_fallback_query_time_sum_ns = 16;
+	optional uint64 unindexed_read_time_sum_ns = 17;
+	// Number of query tokens produced by the parser/analyzer for this FTS
+	// executor. The value is identical across tasks of the same executor and
+	// must not be summed within that executor.
+	optional uint64 query_token_count = 18;
+	// Count actual lookups before merging readers with different lookup paths.
+	optional uint64 row_lookup_count = 19;
+	optional uint64 tantivy_segment_count = 20;
+	optional uint64 expanded_term_count = 21;
+	optional uint64 top_k_output_count = 22;
+	optional uint64 tokenize_time_sum_ns = 23;
+	optional uint64 bm25_stats_time_sum_ns = 24;
+	optional uint64 score_time_sum_ns = 25;
+	optional uint64 top_k_time_sum_ns = 26;
+	optional uint64 tantivy_match_count = 27;
+	optional uint64 index_source_visible_count = 28;
+	optional uint64 index_cross_source_mvcc_input_count = 29;
+	optional uint64 index_cross_source_mvcc_output_count = 30;
+	optional uint64 index_cross_source_mvcc_time_sum_ns = 31;
+	optional uint64 index_prepare_time_sum_ns = 32;
 }

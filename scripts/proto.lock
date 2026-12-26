@@ -3023,6 +3023,12 @@
                 "name": "tiflash_join_stats",
                 "type": "TiFlashJoinStats",
                 "optional": true
+              },
+              {
+                "id": 13,
+                "name": "fts",
+                "type": "FTSExecutionSummary",
+                "optional": true
               }
             ]
           },
@@ -3999,6 +4005,203 @@
               {
                 "id": 1,
                 "name": "joined_rows",
+                "type": "uint64",
+                "optional": true
+              }
+            ]
+          },
+          {
+            "name": "FTSExecutionSummary",
+            "fields": [
+              {
+                "id": 1,
+                "name": "index_query_time_sum_ns",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 2,
+                "name": "shard_count",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 3,
+                "name": "full_fallback_shard_count",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 4,
+                "name": "tantivy_index_count",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 5,
+                "name": "merge_mvcc_time_sum_ns",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 6,
+                "name": "merge_mvcc_output_count",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 7,
+                "name": "index_hit_count",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 8,
+                "name": "unindexed_read_count",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 9,
+                "name": "fallback_eval_count",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 10,
+                "name": "fallback_eval_time_sum_ns",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 11,
+                "name": "fallback_match_count",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 12,
+                "name": "fts_candidate_count",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 13,
+                "name": "row_lookup_time_sum_ns",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 14,
+                "name": "used_row_lookup",
+                "type": "bool",
+                "optional": true
+              },
+              {
+                "id": 15,
+                "name": "shard_query_time_sum_ns",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 16,
+                "name": "full_fallback_query_time_sum_ns",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 17,
+                "name": "unindexed_read_time_sum_ns",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 18,
+                "name": "query_token_count",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 19,
+                "name": "row_lookup_count",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 20,
+                "name": "tantivy_segment_count",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 21,
+                "name": "expanded_term_count",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 22,
+                "name": "top_k_output_count",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 23,
+                "name": "tokenize_time_sum_ns",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 24,
+                "name": "bm25_stats_time_sum_ns",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 25,
+                "name": "score_time_sum_ns",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 26,
+                "name": "top_k_time_sum_ns",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 27,
+                "name": "tantivy_match_count",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 28,
+                "name": "index_source_visible_count",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 29,
+                "name": "index_cross_source_mvcc_input_count",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 30,
+                "name": "index_cross_source_mvcc_output_count",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 31,
+                "name": "index_cross_source_mvcc_time_sum_ns",
+                "type": "uint64",
+                "optional": true
+              },
+              {
+                "id": 32,
+                "name": "index_prepare_time_sum_ns",
                 "type": "uint64",
                 "optional": true
               }
