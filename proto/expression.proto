@@ -125,7 +125,8 @@ enum ScalarFuncSig {
 	CastDecimalAsDecimal = 23;
 	CastDecimalAsTime = 24;
 	CastDecimalAsDuration = 25;
-	CastDecimalAsJson = 26;
+	CastDecimalAsJson = 26; // Convert through DOUBLE for backward compatibility.
+	CastDecimalAsJsonExact = 27; // Preserve the DECIMAL value in JSON.
 
 	CastStringAsInt = 30;
 	CastStringAsReal = 31;
