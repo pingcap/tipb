@@ -50,6 +50,7 @@ It has these top-level messages:
 	Join
 	RuntimeFilter
 	IndexScan
+	SkipScan
 	Selection
 	Projection
 	Aggregation
